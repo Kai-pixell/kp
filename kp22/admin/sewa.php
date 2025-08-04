@@ -11,6 +11,10 @@ if (!is_logged_in() || !is_admin()) {
 $success = '';
 $error = '';
 
+// Cek apakah kolom alasan_penolakan ada
+$check_column = mysqli_query($conn, "SHOW COLUMNS FROM pembayaran LIKE 'alasan_penolakan'");
+$has_alasan_penolakan = mysqli_num_rows($check_column) > 0;
+
 // Filter status
 $status_filter = isset($_GET['status']) ? $_GET['status'] : '';
 $where_clause = "1=1";
@@ -52,9 +56,6 @@ if (isset($_POST['update_status'])) {
 }
 
 // Ambil data sewa
-// Cek apakah kolom alasan_penolakan ada
-$check_column = mysqli_query($conn, "SHOW COLUMNS FROM pembayaran LIKE 'alasan_penolakan'");
-$has_alasan_penolakan = mysqli_num_rows($check_column) > 0;
 
 if ($has_alasan_penolakan) {
     $query = "SELECT s.*, u.nama as nama_user, u.email, u.no_hp, m.nama as nama_mobil, m.plat_nomor,
