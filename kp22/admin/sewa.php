@@ -18,6 +18,10 @@ if ($status_filter) {
     $where_clause .= " AND s.status = '$status_filter'";
 }
 
+// Cek apakah kolom alasan_penolakan ada
+$check_column = mysqli_query($conn, "SHOW COLUMNS FROM pembayaran LIKE 'alasan_penolakan'");
+$has_alasan_penolakan = mysqli_num_rows($check_column) > 0;
+
 // Proses update status sewa
 if (isset($_POST['update_status'])) {
     $sewa_id = (int)$_POST['sewa_id'];
@@ -52,9 +56,6 @@ if (isset($_POST['update_status'])) {
 }
 
 // Ambil data sewa
-// Cek apakah kolom alasan_penolakan ada
-$check_column = mysqli_query($conn, "SHOW COLUMNS FROM pembayaran LIKE 'alasan_penolakan'");
-$has_alasan_penolakan = mysqli_num_rows($check_column) > 0;
 
 if ($has_alasan_penolakan) {
     $query = "SELECT s.*, u.nama as nama_user, u.email, u.no_hp, m.nama as nama_mobil, m.plat_nomor,
